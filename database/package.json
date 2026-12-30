@@ -1,0 +1,23 @@
+{
+  "name": "@scholarforge/database",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MongoDB Mongoose connection, schemas, migrations, and seed data for ScholarForge",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./config/db.js": "./config/db.js",
+    "./models/Paper.js": "./models/Paper.js",
+    "./models/Template.js": "./models/Template.js",
+    "./models/GenerationLog.js": "./models/GenerationLog.js"
+  },
+  "scripts": {
+    "seed": "node seed/seed.js",
+    "migrate": "node migrations/001_init_indexes.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mongoose": "^9.14.1"
+  }
+}

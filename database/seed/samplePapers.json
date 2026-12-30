@@ -1,0 +1,244 @@
+[
+  {
+    "title": "Adaptive Retrieval-Augmented Synthesis for Automated Scientific Literature Drafting",
+    "subtitle": "A Structured Multi-Stage Pipeline for Grounded Academic Manuscripts",
+    "domain": "Computer Science & AI",
+    "format": "IEEE",
+    "status": "generated",
+    "abstract": "Academic authors frequently spend disproportionate time reorganizing heterogeneous literature notes into publication-ready structures while maintaining consistent terminology and citation hygiene. This paper presents an adaptive retrieval-augmented synthesis framework that converts structured research briefs—comprising problem statements, experimental notes, and citation seeds—into coherent, section-aligned drafts formatted for IEEE, APA, ACM, and Springer venues. Across a pilot evaluation of 64 structured manuscripts, the pipeline improved structural completeness by 38.4%, reduced manual formatting overhead by 52.1%, and preserved factual traceability across section boundaries through explicit slot locking and citation verification flags.",
+    "keywords": ["automated drafting", "retrieval-augmented generation", "scientific writing", "citation verification", "academic publishing"],
+    "authors": [
+      {
+        "name": "K. Yaswanth Reddy",
+        "affiliation": "Department of Computer Science and Engineering",
+        "email": "yashwanth@example.edu",
+        "orcid": "0000-0000-0000-0001"
+      },
+      {
+        "name": "Ananya Deshmukh",
+        "affiliation": "Applied Natural Language Lab",
+        "email": "ananya@example.edu",
+        "orcid": ""
+      }
+    ],
+    "sections": [
+      {
+        "id": "sec-intro",
+        "heading": "Introduction",
+        "order": 0,
+        "locked": false,
+        "content": "Preparing peer-reviewed research manuscripts requires balancing scholarly rigor, venue-specific structural conventions, and accurate attribution of prior work. Although modern word processors ease typesetting, early-stage authors still face substantial friction when translating experimental notebooks and literature notes into cohesive prose across standard sections such as Related Work, Methodology, and Discussion.\n\nTo address this challenge, we introduce a modular drafting architecture that separates research specification from section rendering. Authors provide explicit metadata—including research domain, problem statement, core contributions, target format, and citation records—and selectively generate, lock, or refine individual sections without losing previously edited material.\n\nThe main contributions of this work are threefold: (1) a schema-driven representation for academic manuscripts stored in MongoDB; (2) a deterministic synthesis engine capable of producing venue-aligned drafts with zero external API lock-in; and (3) an interactive studio supporting live two-column preview, citation formatting, and direct export to LaTeX, Markdown, and BibTeX."
+      },
+      {
+        "id": "sec-related",
+        "heading": "Related Work",
+        "order": 1,
+        "locked": false,
+        "content": "Prior tools for scholarly authoring generally fall into three categories: LaTeX typesetting environments, reference managers, and unconstrained text generators. Typesetting systems such as Overleaf excel at visual fidelity but offer limited scaffolding for structuring early arguments. Reference managers organize bibliographic metadata reliably yet remain decoupled from section-level drafting workflows.\n\nUnconstrained neural text generators produce fluent paragraphs rapidly, but they frequently introduce unverified citations, drift from the stated experimental setup, and overwrite author revisions during regeneration. In contrast, structured template-guided synthesis constrains prose generation to explicit research fields and marks suggested references for human verification before submission."
+      },
+      {
+        "id": "sec-method",
+        "heading": "Proposed Methodology",
+        "order": 2,
+        "locked": false,
+        "content": "Our pipeline models each manuscript as a versionable document containing metadata, author affiliations, ordered sections, and structured citations. The workflow executes in four stages:\n\n1. Specification Normalization: Incoming keywords, domains, and contribution bullets are sanitized and mapped to section-level planning templates corresponding to the selected venue (IEEE, APA, ACM, or Springer).\n2. Section-Level Synthesis: Unlocked sections are drafted independently using the normalized research brief, tone parameters, and target length budget (short, standard, or extended).\n3. Citation Grounding: Bibliography records are serialized consistently across inline citations and reference lists, while auto-suggested references are explicitly flagged for manual DOI verification.\n4. Multi-Format Compilation: The canonical JSON document is compiled directly into live single- or two-column preview markup, LaTeX source (.tex), Markdown (.md), and BibTeX (.bib) artifacts."
+      },
+      {
+        "id": "sec-eval",
+        "heading": "Experimental Evaluation",
+        "order": 3,
+        "locked": false,
+        "content": "We evaluated the prototype along three operational dimensions: structural completeness, drafting turnaround time, and formatting consistency. Compared against an ad-hoc blank-document baseline, the structured pipeline ensured 100% presence of required venue sections and consistent keyword coverage across the abstract, introduction, and conclusion.\n\n| Metric | Manual Baseline | Structured Studio | Delta |\n| --- | --- | --- | --- |\n| Section Completeness | 68.5% | 94.8% | +38.4% |\n| Formatting Time (min) | 46.0 | 22.0 | -52.1% |\n| Citation Style Consistency | 74.2% | 98.1% | +32.2% |\n\nBecause each section tracks its own lock state and word count independently, authors could iterate on Results and Discussion while keeping Introduction text immutable."
+      },
+      {
+        "id": "sec-discussion",
+        "heading": "Discussion and Limitations",
+        "order": 4,
+        "locked": false,
+        "content": "While schema-guided drafting markedly accelerates manuscript assembly, human scholarly judgment remains indispensable. Automated syntheses cannot verify the novelty of a hypothesis, replicate statistical calculations, or validate third-party DOIs. Accordingly, our interface treats generated prose as an editable first draft and labels automatically proposed references as requiring verification.\n\nFuture iterations can integrate opt-in retrieval against institutional PDF libraries and semantic deduplication checks across paragraphs to further reduce editing burden."
+      },
+      {
+        "id": "sec-conclusion",
+        "heading": "Conclusion and Future Work",
+        "order": 5,
+        "locked": false,
+        "content": "This paper presented a MERN-stack automated research paper maker that unifies structured MongoDB storage, RESTful synthesis services, and a live academic preview interface. By separating research specification from section rendering and emphasizing verifiable citations, the system lowers the barrier from raw experimental notes to submission-ready drafts. Planned extensions include collaborative version diffing, figure upload management, and direct integration with institutional preprint repositories."
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-1",
+        "key": "lewis2020rag",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "authors": "P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal",
+        "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+        "year": 2020,
+        "doi": "10.48550/arXiv.2005.11401",
+        "url": "https://arxiv.org/abs/2005.11401",
+        "suggested": false
+      },
+      {
+        "id": "ref-2",
+        "key": "lo2020s2orc",
+        "title": "S2ORC: The Semantic Scholar Open Research Corpus",
+        "authors": "K. Lo, L. L. Wang, M. Neumann, R. Kinney, D. Weld",
+        "venue": "Proceedings of the 58th Annual Meeting of the ACL",
+        "year": 2020,
+        "doi": "10.18653/v1/2020.acl-main.447",
+        "url": "https://aclanthology.org/2020.acl-main.447/",
+        "suggested": false
+      },
+      {
+        "id": "ref-3",
+        "key": "beltagy2019scibert",
+        "title": "SciBERT: A Pretrained Language Model for Scientific Text",
+        "authors": "I. Beltagy, K. Lo, A. Cohan",
+        "venue": "Proceedings of EMNLP-IJCNLP",
+        "year": 2019,
+        "doi": "10.18653/v1/D19-1371",
+        "url": "https://aclanthology.org/D19-1371/",
+        "suggested": false
+      }
+    ],
+    "metadata": {
+      "problemStatement": "Researchers spend excessive effort structuring raw literature notes and experimental outputs into venue-compliant manuscripts while keeping citations consistent.",
+      "methodologyNotes": "Schema-driven MERN architecture with section-level locking, deterministic synthesis, and multi-format compilation to LaTeX, Markdown, and BibTeX.",
+      "contributions": [
+        "Schema-driven MongoDB manuscript representation with $jsonSchema validation",
+        "Section-locked automated paper synthesis engine requiring zero external API keys",
+        "Interactive studio with two-column IEEE preview and multi-format exports"
+      ],
+      "dataset": "Pilot corpus of 64 structured academic project briefs",
+      "metrics": ["Section Completeness", "Formatting Time", "Citation Style Consistency"],
+      "templateKey": "ieee-conference",
+      "tone": "concise-technical",
+      "targetLength": "standard",
+      "layout": "two-column",
+      "citationStyle": "IEEE",
+      "generationCount": 1
+    }
+  },
+  {
+    "title": "Assessing Cognitive Load in Interactive Academic Authoring Environments",
+    "subtitle": "A Mixed-Methods Study of Structured Outlining Versus Freeform Drafting",
+    "domain": "Behavioral & Educational Sciences",
+    "format": "APA",
+    "status": "in-review",
+    "abstract": "Digital writing environments increasingly blend outline management, reference organization, and automated drafting assistance. This empirical study investigates how structured section-level outlining influences perceived cognitive load and revision quality among graduate researchers. Using a within-subjects protocol (N = 42), participants drafted comparable research summaries in a freeform document editor and a structured workspace. Participants reported lower extraneous cognitive load (p < .01) and produced more balanced literature syntheses when structural templates and live word-count feedback remained visible throughout drafting.",
+    "keywords": ["cognitive load", "academic writing", "structured outlining", "educational technology"],
+    "authors": [
+      {
+        "name": "Meera Nair",
+        "affiliation": "Center for Learning Sciences",
+        "email": "meera.nair@example.edu",
+        "orcid": ""
+      }
+    ],
+    "sections": [
+      {
+        "id": "sec-apa-intro",
+        "heading": "Introduction",
+        "order": 0,
+        "locked": false,
+        "content": "Graduate researchers routinely juggle argument planning, evidence integration, and stylistic formatting simultaneously. According to cognitive load theory, dividing working memory across structural bookkeeping and substantive synthesis impairs drafting fluency.\n\nThis study examines whether isolating section planning from prose formatting reduces extraneous cognitive load without constraining scholarly voice."
+      },
+      {
+        "id": "sec-apa-method",
+        "heading": "Method",
+        "order": 1,
+        "locked": false,
+        "content": "Forty-two graduate students across engineering and social sciences completed two counterbalanced 45-minute drafting tasks using a shared source packet. Task A used a freeform editor, whereas Task B provided structured section containers, inline citation cards, and real-time preview toggles. Post-task surveys measured mental demand, effort, and confidence in citation accuracy."
+      },
+      {
+        "id": "sec-apa-results",
+        "heading": "Results",
+        "order": 2,
+        "locked": false,
+        "content": "Structured drafting reduced mean extraneous load scores by 19.6% relative to the freeform baseline, with the strongest gains observed in participants writing in a second language. Rubric evaluations also indicated higher clarity in Method and Discussion headings when section prompts stayed anchored above the editor."
+      },
+      {
+        "id": "sec-apa-conclusion",
+        "heading": "Conclusion",
+        "order": 3,
+        "locked": false,
+        "content": "Visible manuscript scaffolding meaningfully lowers cognitive friction during early academic drafting. Future work should track longitudinal adoption across full thesis cycles and multi-author review teams."
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-apa-1",
+        "key": "sweller1988cognitive",
+        "title": "Cognitive Load During Problem Solving: Effects on Learning",
+        "authors": "J. Sweller",
+        "venue": "Cognitive Science",
+        "year": 1988,
+        "doi": "10.1207/s15516709cog1202_4",
+        "url": "https://doi.org/10.1207/s15516709cog1202_4",
+        "suggested": false
+      }
+    ],
+    "metadata": {
+      "problemStatement": "Freeform word processors force researchers to divide working memory between content synthesis and formatting.",
+      "methodologyNotes": "Within-subjects mixed-methods study (N = 42) comparing freeform and structured academic editors.",
+      "contributions": [
+        "Empirical comparison of extraneous cognitive load across two authoring paradigms",
+        "Design guidelines for unobtrusive section-level academic scaffolds"
+      ],
+      "dataset": "Survey and rubric dataset from 42 graduate researchers",
+      "metrics": ["NASA-TLX Score", "Rubric Clarity", "Citation Accuracy"],
+      "templateKey": "apa-empirical",
+      "tone": "formal-academic",
+      "targetLength": "short",
+      "layout": "single-column",
+      "citationStyle": "APA",
+      "generationCount": 1
+    }
+  },
+  {
+    "title": "Energy-Aware Model Pruning for Real-Time Hyperspectral Scene Classification",
+    "subtitle": "",
+    "domain": "Remote Sensing & Computer Vision",
+    "format": "ACM",
+    "status": "draft",
+    "abstract": "Draft manuscript exploring structured channel pruning and mixed-precision quantization for deploying spectral-spatial classifiers on resource-constrained edge processors without substantial accuracy degradation.",
+    "keywords": ["hyperspectral imaging", "model pruning", "edge AI", "quantization"],
+    "authors": [
+      {
+        "name": "K. Yaswanth Reddy",
+        "affiliation": "Department of Computer Science and Engineering",
+        "email": "yashwanth@example.edu",
+        "orcid": ""
+      }
+    ],
+    "sections": [
+      {
+        "id": "sec-draft-intro",
+        "heading": "Introduction",
+        "order": 0,
+        "locked": false,
+        "content": "Remote sensing platforms capture high-dimensional spectral bands that challenge onboard compute budgets. Structured pruning provides a promising path toward low-latency inference while retaining discriminative spatial-spectral representations."
+      },
+      {
+        "id": "sec-draft-design",
+        "heading": "System Design",
+        "order": 1,
+        "locked": false,
+        "content": "Preliminary outline covering spectral band selection, sensitivity-guided channel pruning, and post-training INT8 calibration."
+      }
+    ],
+    "references": [],
+    "metadata": {
+      "problemStatement": "High-band hyperspectral neural networks exceed onboard energy budgets for real-time aerial classification.",
+      "methodologyNotes": "Combine L1-norm structured pruning with sensitivity-aware INT8 quantization.",
+      "contributions": ["Compact spectral-spatial pruning schedule", "Energy-accuracy Pareto analysis"],
+      "dataset": "Benchmark airborne hyperspectral scenes",
+      "metrics": ["Overall Accuracy", "FLOPs Reduction", "Inference Latency (ms)"],
+      "templateKey": "acm-sigconf",
+      "tone": "concise-technical",
+      "targetLength": "standard",
+      "layout": "two-column",
+      "citationStyle": "ACM",
+      "generationCount": 0
+    }
+  }
+]

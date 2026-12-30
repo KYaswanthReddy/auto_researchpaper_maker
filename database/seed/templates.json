@@ -1,0 +1,102 @@
+[
+  {
+    "key": "ieee-conference",
+    "name": "IEEE Conference Paper",
+    "format": "IEEE",
+    "category": "Engineering & CS",
+    "description": "Two-column technical manuscript structure tailored for IEEE conferences with structured contributions, experimental setup, and comparative evaluation.",
+    "layout": "two-column",
+    "recommendedLength": "standard",
+    "tone": "concise-technical",
+    "defaultSections": [
+      "Introduction",
+      "Related Work",
+      "Proposed Methodology",
+      "Experimental Evaluation",
+      "Discussion and Limitations",
+      "Conclusion and Future Work"
+    ],
+    "sampleKeywords": ["machine learning", "edge inference", "latency optimization", "benchmarking"],
+    "sampleDomain": "Computer Science & AI"
+  },
+  {
+    "key": "apa-empirical",
+    "name": "APA 7th Empirical Study",
+    "format": "APA",
+    "category": "Social & Health Sciences",
+    "description": "Single-column empirical research format emphasizing theoretical framing, participants, measurement instruments, statistical findings, and implications.",
+    "layout": "single-column",
+    "recommendedLength": "standard",
+    "tone": "formal-academic",
+    "defaultSections": [
+      "Introduction",
+      "Theoretical Background",
+      "Method",
+      "Results",
+      "Discussion",
+      "Conclusion"
+    ],
+    "sampleKeywords": ["empirical study", "mixed methods", "cognitive load", "higher education"],
+    "sampleDomain": "Behavioral & Educational Sciences"
+  },
+  {
+    "key": "acm-sigconf",
+    "name": "ACM SIGCONF Technical Paper",
+    "format": "ACM",
+    "category": "Systems & HCI",
+    "description": "Computing conference blueprint highlighting problem formulation, system architecture, ablation analysis, and reproducibility notes.",
+    "layout": "two-column",
+    "recommendedLength": "extended",
+    "tone": "concise-technical",
+    "defaultSections": [
+      "Introduction",
+      "Background and Motivation",
+      "System Design",
+      "Evaluation",
+      "Threats to Validity",
+      "Conclusion"
+    ],
+    "sampleKeywords": ["distributed systems", "human-computer interaction", "reproducibility", "scalability"],
+    "sampleDomain": "Systems & Software Engineering"
+  },
+  {
+    "key": "literature-review",
+    "name": "Systematic Literature Review",
+    "format": "Springer",
+    "category": "Survey & Synthesis",
+    "description": "PRISMA-inspired synthesis template for mapping research trends, inclusion criteria, taxonomy comparisons, and open research gaps.",
+    "layout": "single-column",
+    "recommendedLength": "extended",
+    "tone": "survey-review",
+    "defaultSections": [
+      "Introduction",
+      "Review Methodology and Search Strategy",
+      "Taxonomy of Existing Approaches",
+      "Comparative Synthesis",
+      "Open Challenges and Future Directions",
+      "Conclusion"
+    ],
+    "sampleKeywords": ["systematic review", "taxonomy", "research gaps", "benchmark synthesis"],
+    "sampleDomain": "Interdisciplinary Research"
+  },
+  {
+    "key": "ml-benchmark",
+    "name": "AI/ML Benchmark Report",
+    "format": "IEEE",
+    "category": "Machine Learning",
+    "description": "Compact benchmark template focusing on dataset curation, baseline selection, quantitative metrics, error analysis, and ethical considerations.",
+    "layout": "two-column",
+    "recommendedLength": "short",
+    "tone": "concise-technical",
+    "defaultSections": [
+      "Introduction",
+      "Dataset and Task Definition",
+      "Baseline Models and Protocol",
+      "Quantitative Results",
+      "Error Analysis and Ethics",
+      "Conclusion"
+    ],
+    "sampleKeywords": ["benchmark", "evaluation metrics", "generalization", "model calibration"],
+    "sampleDomain": "Computer Science & AI"
+  }
+]

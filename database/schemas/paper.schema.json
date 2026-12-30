@@ -1,0 +1,87 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["title", "domain", "format", "status"],
+    "properties": {
+      "title": {
+        "bsonType": "string",
+        "minLength": 3,
+        "maxLength": 260,
+        "description": "Research paper title (3-260 characters)"
+      },
+      "subtitle": {
+        "bsonType": "string",
+        "maxLength": 260
+      },
+      "domain": {
+        "bsonType": "string",
+        "maxLength": 120
+      },
+      "format": {
+        "enum": ["IEEE", "APA", "ACM", "Springer"],
+        "description": "Target academic publication format"
+      },
+      "status": {
+        "enum": ["draft", "generated", "in-review", "ready"],
+        "description": "Workflow lifecycle status"
+      },
+      "abstract": {
+        "bsonType": "string"
+      },
+      "keywords": {
+        "bsonType": "array",
+        "items": { "bsonType": "string" }
+      },
+      "authors": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "bsonType": "string" },
+            "affiliation": { "bsonType": "string" },
+            "email": { "bsonType": "string" },
+            "orcid": { "bsonType": "string" }
+          }
+        }
+      },
+      "sections": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["id", "heading", "order"],
+          "properties": {
+            "id": { "bsonType": "string" },
+            "heading": { "bsonType": "string" },
+            "content": { "bsonType": "string" },
+            "order": { "bsonType": "int", "minimum": 0 },
+            "locked": { "bsonType": "bool" },
+            "wordCount": { "bsonType": "int", "minimum": 0 }
+          }
+        }
+      },
+      "references": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["id", "key", "title"],
+          "properties": {
+            "id": { "bsonType": "string" },
+            "key": { "bsonType": "string" },
+            "title": { "bsonType": "string" },
+            "authors": { "bsonType": "string" },
+            "venue": { "bsonType": "string" },
+            "year": { "bsonType": "int", "minimum": 1900, "maximum": 2100 },
+            "doi": { "bsonType": "string" },
+            "url": { "bsonType": "string" },
+            "suggested": { "bsonType": "bool" }
+          }
+        }
+      },
+      "totalWordCount": {
+        "bsonType": "int",
+        "minimum": 0
+      }
+    }
+  }
+}

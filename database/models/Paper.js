@@ -244,7 +244,7 @@ function countWords(text = '') {
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
 
-paperSchema.pre('save', function updateWordCounts(next) {
+paperSchema.pre('save', function updateWordCounts() {
   let sectionTotal = 0;
   this.sections = (this.sections || []).map((section, idx) => {
     const wc = countWords(section.content);
@@ -256,7 +256,6 @@ paperSchema.pre('save', function updateWordCounts(next) {
     };
   });
   this.totalWordCount = countWords(this.abstract) + sectionTotal;
-  next();
 });
 
 paperSchema.index({ title: 'text', abstract: 'text', keywords: 'text', domain: 'text' });

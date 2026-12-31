@@ -7,10 +7,12 @@ Standalone MongoDB data layer built with **Mongoose 9**, imported directly by `b
 - `config/db.js` — Connection helper (`connectDatabase`, `disconnectDatabase`, `getConnectionState`, `isDatabaseConnected`).
 - `models/Paper.js` — Research paper schema (authors, ordered sections with word-count pre-save hook, references, generation metadata, full-text and compound indexes).
 - `models/Template.js` — Venue blueprint schema (`IEEE`, `APA`, `ACM`, `Springer`).
-- `models/GenerationLog.js` — Audit trail for paper generation, section regeneration, citation suggestion, and exports.
+- `models/GenerationLog.js` — Audit trail for paper generation, section regeneration, citation suggestion, exports, and plagiarism checks.
+- `models/PlagiarismReport.js` — Persisted originality/similarity scan reports with matched sources, section breakdowns, and internal repetition findings.
 - `schemas/paper.schema.json` — MongoDB `$jsonSchema` validator applied during migrations.
-- `migrations/001_init_indexes.js` — Creates/updates the `papers` validator and syncs collection indexes.
-- `seed/` — Idempotent seed runner (`seed.js`) plus `templates.json` (5 blueprints) and `samplePapers.json` (3 realistic sample papers).
+- `schemas/plagiarismReport.schema.json` — MongoDB `$jsonSchema` validator for `plagiarism_reports`.
+- `migrations/001_init_indexes.js` — Creates/updates collection validators and syncs indexes for all collections.
+- `seed/` — Idempotent seed runner (`seed.js`) plus `templates.json` (5 blueprints), `samplePapers.json` (3 realistic sample papers), and `referenceCorpus.json` (baseline similarity corpus).
 
 ## Commands
 

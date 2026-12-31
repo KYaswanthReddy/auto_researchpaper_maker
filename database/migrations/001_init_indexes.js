@@ -7,32 +7,45 @@ import { connectDatabase, disconnectDatabase } from '../config/db.js';
 import { Paper } from '../models/Paper.js';
 import { Template } from '../models/Template.js';
 import { GenerationLog } from '../models/GenerationLog.js';
+import { PlagiarismReport } from '../models/PlagiarismReport.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const paperValidator = JSON.parse(
   fs.readFileSync(path.join(__dirname, '../schemas/paper.schema.json'), 'utf8')
 );
+const plagiarismValidator = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '../schemas/plagiarismReport.schema.json'), 'utf8')
+);
+
+async function upsertCollectionValidator(db, name, validator) {
+  const collections = await db.listCollections({ name }).toArray();
+  if (collections.length === 0) {
+    await db.createCollection(name, { validator, validationLevel: 'moderate' });
+    console.log(`[migrate] Created "${name}" collection with $jsonSchema validator`);
+  } else {
+    await db.command({
+      collMod: name,
+      validator,
+      validationLevel: 'moderate',
+    });
+    console.log(`[migrate] Updated "$jsonSchema" validator on "${name}" collection`);
+  }
+}
 
 async function runMigration() {
   await connectDatabase();
 
   const db = mongoose.connection.db;
-  const collections = await db.listCollections({ name: 'papers' }).toArray();
+  await upsertCollectionValidator(db, 'papers', paperValidator);
+  await upsertCollectionValidator(db, 'plagiarism_reports', plagiarismValidator);
 
-  if (collections.length === 0) {
-    await db.createCollection('papers', { validator: paperValidator, validationLevel: 'moderate' });
-    console.log('[migrate] Created "papers" collection with $jsonSchema validator');
-  } else {
-    await db.command({
-      collMod: 'papers',
-      validator: paperValidator,
-      validationLevel: 'moderate',
-    });
-    console.log('[migrate] Updated "$jsonSchema" validator on "papers" collection');
-  }
-
-  await Promise.all([Paper.syncIndexes(), Template.syncIndexes(), GenerationLog.syncIndexes()]);
-  console.log('[migrate] Synced indexes for papers, templates, and generation_logs');
+  await Promise.all([
+    Paper.syncIndexes(),
+    Template.syncIndexes(),
+    GenerationLog.syncIndexes(),
+    PlagiarismReport.syncIndexes(),
+  ]);
+  console.log('[migrate] Synced indexes for papers, templates, generation_logs, and plagiarism_reports');
 }
 
 runMigration()

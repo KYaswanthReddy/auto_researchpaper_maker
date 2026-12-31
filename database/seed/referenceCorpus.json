@@ -1,0 +1,26 @@
+[
+  {
+    "id": "corpus-rag-2020",
+    "title": "Baseline Corpus: Retrieval-Augmented Language Systems Overview",
+    "venue": "Reference Corpus — NLP Foundations",
+    "content": "Large pretrained language models store factual knowledge inside model parameters, yet updating or verifying that knowledge remains challenging without external memory. Combining parametric generation with non-parametric dense retrieval improves grounding on knowledge-intensive tasks by conditioning outputs on retrieved supporting passages and exposing provenance to human reviewers."
+  },
+  {
+    "id": "corpus-academic-integrity",
+    "title": "Baseline Corpus: Academic Publishing & Citation Hygiene",
+    "venue": "Reference Corpus — Scholarly Methods",
+    "content": "Preparing peer-reviewed research manuscripts requires balancing scholarly rigor, venue-specific structural conventions, and accurate attribution of prior work. Authors must distinguish original empirical observations from synthesized background literature and verify all bibliographic identifiers prior to formal submission."
+  },
+  {
+    "id": "corpus-edge-pruning",
+    "title": "Baseline Corpus: Structured Compression for Edge Neural Networks",
+    "venue": "Reference Corpus — Efficient ML",
+    "content": "Deploying deep neural architectures on resource-constrained edge processors demands careful trade-offs between predictive accuracy, memory footprint, and inference latency. Structured channel pruning paired with post-training integer quantization reduces floating-point operations significantly while maintaining competitive generalization across benchmark datasets."
+  },
+  {
+    "id": "corpus-cog-load",
+    "title": "Baseline Corpus: Cognitive Load in Digital Authoring Tools",
+    "venue": "Reference Corpus — Learning Sciences",
+    "content": "According to cognitive load theory, dividing working memory across structural bookkeeping and substantive synthesis impairs drafting fluency. Clear visual scaffolding, explicit section containers, and real-time feedback reduce extraneous cognitive effort and help researchers allocate attention toward evidence integration and critical reasoning."
+  }
+]

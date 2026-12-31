@@ -18,6 +18,9 @@ Express REST API powering ScholarForge. Uses `@scholarforge/database` for Mongoo
 | `POST` | `/api/papers/:id/sections/:sectionId/regenerate` | Regenerate a single section with optional instruction |
 | `POST` | `/api/papers/:id/references/suggest` | Append placeholder citation stubs flagged for verification |
 | `GET` | `/api/papers/:id/export?format=latex\|markdown\|bibtex` | Export `.tex`, `.md`, or `.bib` (`&download=true` streams attachment) |
+| `POST` | `/api/plagiarism/check` | Analyze a saved paper (`paperId`) or raw text (`text`, optional `compareText`, `ngramSize`) |
+| `GET` | `/api/plagiarism/reports` | List persisted plagiarism reports (supports `?paperId=` and `?limit=`) |
+| `GET` | `/api/plagiarism/reports/:id` | Fetch a single saved plagiarism report |
 
 ## Scripts
 

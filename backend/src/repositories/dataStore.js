@@ -7,6 +7,7 @@ import {
   Paper,
   Template,
   GenerationLog,
+  PlagiarismReport,
   connectDatabase,
   disconnectDatabase,
   getConnectionState,
@@ -96,6 +97,7 @@ export class DataStore {
     this.memoryPapers = new Map();
     this.memoryTemplates = [];
     this.memoryLogs = [];
+    this.memoryPlagiarismReports = [];
   }
 
   seedMemory() {
@@ -111,6 +113,7 @@ export class DataStore {
       this.memoryPapers.set(paper.id, paper);
     }
     this.memoryLogs = [];
+    this.memoryPlagiarismReports = [];
   }
 
   async ensureMongoSeeded() {
@@ -329,5 +332,53 @@ export class DataStore {
       return docs.map((d) => d.toJSON());
     }
     return clone(this.memoryLogs.slice(0, limit));
+  }
+
+  async savePlagiarismReport(entry) {
+    if (this.mode === 'mongodb') {
+      const doc = await PlagiarismReport.create(entry);
+      return doc.toJSON();
+    }
+    const id = crypto.randomUUID().replace(/-/g, '').slice(0, 24);
+    const now = new Date().toISOString();
+    const report = {
+      id,
+      _id: id,
+      ...entry,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.memoryPlagiarismReports.unshift(report);
+    if (this.memoryPlagiarismReports.length > 100) {
+      this.memoryPlagiarismReports.length = 100;
+    }
+    return clone(report);
+  }
+
+  async listPlagiarismReports({ paperId = '', limit = 20 } = {}) {
+    const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+    if (this.mode === 'mongodb') {
+      const query = {};
+      if (paperId && mongoose.Types.ObjectId.isValid(paperId)) {
+        query.paperId = paperId;
+      }
+      const docs = await PlagiarismReport.find(query).sort({ createdAt: -1 }).limit(safeLimit);
+      return docs.map((d) => d.toJSON());
+    }
+    return clone(
+      this.memoryPlagiarismReports
+        .filter((report) => (!paperId ? true : report.paperId === paperId))
+        .slice(0, safeLimit)
+    );
+  }
+
+  async getPlagiarismReportById(id) {
+    if (this.mode === 'mongodb') {
+      if (!mongoose.Types.ObjectId.isValid(id)) return null;
+      const doc = await PlagiarismReport.findById(id);
+      return doc ? doc.toJSON() : null;
+    }
+    const found = this.memoryPlagiarismReports.find((r) => r.id === id);
+    return found ? clone(found) : null;
   }
 }

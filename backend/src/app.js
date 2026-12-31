@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import { createHealthRouter } from './routes/healthRoutes.js';
 import { createPaperRouter } from './routes/paperRoutes.js';
 import { createTemplateRouter } from './routes/templateRoutes.js';
+import { createPlagiarismRouter } from './routes/plagiarismRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 export function createApp(dataStore, { corsOrigin = '*', disableRequestLogs = false } = {}) {
@@ -25,13 +26,14 @@ export function createApp(dataStore, { corsOrigin = '*', disableRequestLogs = fa
     res.json({
       name: 'ScholarForge API',
       description: 'Automated Research Paper Maker backend (MERN stack)',
-      endpoints: ['/api/health', '/api/papers', '/api/templates'],
+      endpoints: ['/api/health', '/api/papers', '/api/templates', '/api/plagiarism'],
     });
   });
 
   app.use('/api/health', createHealthRouter(dataStore));
   app.use('/api/templates', createTemplateRouter(dataStore));
   app.use('/api/papers', createPaperRouter(dataStore));
+  app.use('/api/plagiarism', createPlagiarismRouter(dataStore));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -8,3 +8,4 @@ export {
 export { Paper } from './models/Paper.js';
 export { Template } from './models/Template.js';
 export { GenerationLog } from './models/GenerationLog.js';
+export { PlagiarismReport } from './models/PlagiarismReport.js';

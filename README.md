@@ -67,6 +67,7 @@ npm run build         # Builds production frontend bundle into frontend/dist
 - **Section-Level Locking & Refinement** — Edit, reorder, add/remove, lock, or regenerate individual sections with refinement instructions without overwriting locked prose.
 - **Bibliography & Citation Manager** — Add citations, switch between IEEE/APA/ACM styles, copy BibTeX, or append suggested placeholder references explicitly flagged for DOI verification.
 - **Live Academic Preview & Exports** — Switch between single-column and two-column IEEE-style sheets, render markdown tables inline, export `.tex` (LaTeX), `.md` (Markdown), `.bib` (BibTeX), or print to PDF cleanly.
+- **Plagiarism & Originality Checker** — Prominent Studio and Library cards plus a full checker tab scoring active manuscripts or pasted text with n-gram overlap, TF cosine similarity, per-section breakdowns, internal repetition detection, custom comparison text, and persisted report history. *(Checks against local library manuscripts, a curated reference corpus, and pasted sources — not a live web crawl.)*
 
 ## License
 

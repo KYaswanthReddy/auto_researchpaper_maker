@@ -5,6 +5,7 @@ import {
   Download,
   Eye,
   FileEdit,
+  ShieldCheck,
   SlidersHorizontal,
   X,
 } from 'lucide-react';
@@ -15,6 +16,8 @@ import { PaperSidebar } from './components/PaperSidebar.jsx';
 import { PaperComposer } from './components/PaperComposer.jsx';
 import { SectionEditor } from './components/SectionEditor.jsx';
 import { ReferencesPanel } from './components/ReferencesPanel.jsx';
+import { PlagiarismCard } from './components/PlagiarismCard.jsx';
+import { PlagiarismPanel } from './components/PlagiarismPanel.jsx';
 import { PaperPreview } from './components/PaperPreview.jsx';
 import { LibraryView } from './components/LibraryView.jsx';
 import { TemplatesView } from './components/TemplatesView.jsx';
@@ -62,6 +65,9 @@ export default function App() {
   const [generating, setGenerating] = useState(false);
   const [busySectionId, setBusySectionId] = useState(null);
   const [suggesting, setSuggesting] = useState(false);
+  const [checkingPlagiarism, setCheckingPlagiarism] = useState(false);
+  const [plagiarismReports, setPlagiarismReports] = useState([]);
+  const [activeReport, setActiveReport] = useState(null);
   const [exportModal, setExportModal] = useState(null);
   const [toast, setToast] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -79,20 +85,33 @@ export default function App() {
     return res.papers || [];
   }, []);
 
+  const loadPlagiarismReports = useCallback(async () => {
+    const res = await api.listPlagiarismReports({ limit: 15 });
+    const list = res.reports || [];
+    setPlagiarismReports(list);
+    return list;
+  }, []);
+
   useEffect(() => {
     let active = true;
     async function bootstrap() {
       try {
-        const [healthRes, tplRes, papersRes] = await Promise.all([
+        const [healthRes, tplRes, papersRes, reportsRes] = await Promise.all([
           api.health(),
           api.listTemplates(),
           api.listPapers(),
+          api.listPlagiarismReports({ limit: 15 }),
         ]);
         if (!active) return;
         setDbStatus(healthRes.database || { mode: 'unknown' });
         setTemplates(tplRes.templates || []);
         const list = papersRes.papers || [];
         setPapers(list);
+        const reportList = reportsRes.reports || [];
+        setPlagiarismReports(reportList);
+        if (reportList.length > 0) {
+          setActiveReport(reportList[0]);
+        }
         if (list.length > 0) {
           setActivePaper(list[0]);
           setSaveState('saved');
@@ -281,6 +300,32 @@ export default function App() {
     }
   };
 
+  const handleRunPlagiarismCheck = async (payload) => {
+    try {
+      setCheckingPlagiarism(true);
+      const { report } = await api.checkPlagiarism(payload);
+      setActiveReport(report);
+      await loadPlagiarismReports();
+      notify(
+        `Originality: ${report.originalityScore}% (${report.riskLevel} risk)`,
+        report.riskLevel === 'high' ? 'error' : 'success'
+      );
+    } catch (err) {
+      notify(err.message, 'error');
+    } finally {
+      setCheckingPlagiarism(false);
+    }
+  };
+
+  const activePaperReport =
+    plagiarismReports.find((r) => activePaper.id && r.paperId === activePaper.id) || null;
+
+  const canQuickCheck = Boolean(
+    activePaper.id &&
+      ((activePaper.abstract || '').trim() ||
+        (activePaper.sections || []).some((s) => (s.content || '').trim()))
+  );
+
   return (
     <div className="app-shell">
       <Header
@@ -293,9 +338,14 @@ export default function App() {
       {activeView === 'library' && (
         <LibraryView
           papers={papers}
+          latestReport={plagiarismReports[0] || null}
           onOpenPaper={handleSelectPaper}
           onNewPaper={() => handleNewPaper()}
           onDeletePaper={handleDeletePaper}
+          onOpenPlagiarismChecker={() => {
+            setActiveView('studio');
+            setStudioTab('plagiarism');
+          }}
         />
       )}
 
@@ -352,6 +402,16 @@ export default function App() {
                 >
                   <BookMarked size={14} />
                   References ({activePaper.references?.length || 0})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={studioTab === 'plagiarism'}
+                  className={`tab-btn ${studioTab === 'plagiarism' ? 'active' : ''}`}
+                  onClick={() => setStudioTab('plagiarism')}
+                >
+                  <ShieldCheck size={14} />
+                  Plagiarism
                 </button>
                 <button
                   type="button"
@@ -430,13 +490,39 @@ export default function App() {
                         onNotify={notify}
                       />
                     )}
+                    {studioTab === 'plagiarism' && (
+                      <PlagiarismPanel
+                        paper={activePaper}
+                        report={activeReport}
+                        reportsHistory={plagiarismReports}
+                        checking={checkingPlagiarism}
+                        onCheckPaper={handleRunPlagiarismCheck}
+                        onCheckText={handleRunPlagiarismCheck}
+                        onSelectHistoryReport={setActiveReport}
+                      />
+                    )}
                   </div>
 
-                  <PaperPreview
-                    paper={activePaper}
-                    onToggleLayout={handleToggleLayout}
-                    onExport={handleExport}
-                  />
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                    <PlagiarismCard
+                      variant="compact"
+                      report={activePaperReport}
+                      checking={checkingPlagiarism}
+                      canRunCheck={canQuickCheck}
+                      onRunCheck={() =>
+                        handleRunPlagiarismCheck({ paperId: activePaper.id, ngramSize: 5 })
+                      }
+                      onOpenReport={() => {
+                        if (activePaperReport) setActiveReport(activePaperReport);
+                        setStudioTab('plagiarism');
+                      }}
+                    />
+                    <PaperPreview
+                      paper={activePaper}
+                      onToggleLayout={handleToggleLayout}
+                      onExport={handleExport}
+                    />
+                  </div>
                 </div>
               )}
             </div>

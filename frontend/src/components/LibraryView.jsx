@@ -1,7 +1,15 @@
 import { ArrowRight, FileText, Plus, Trash2 } from 'lucide-react';
 import { estimateReadingMinutes, formatRelativeDate } from '../utils/formatters.js';
+import { PlagiarismCard } from './PlagiarismCard.jsx';
 
-export function LibraryView({ papers, onOpenPaper, onNewPaper, onDeletePaper }) {
+export function LibraryView({
+  papers,
+  latestReport,
+  onOpenPaper,
+  onNewPaper,
+  onDeletePaper,
+  onOpenPlagiarismChecker,
+}) {
   const totalWords = papers.reduce((sum, p) => sum + (p.totalWordCount || 0), 0);
   const readyCount = papers.filter((p) => p.status === 'ready').length;
   const refCount = papers.reduce((sum, p) => sum + (p.references?.length || 0), 0);
@@ -40,6 +48,12 @@ export function LibraryView({ papers, onOpenPaper, onNewPaper, onDeletePaper }) 
           <div className="stat-value">{readyCount}</div>
         </div>
       </section>
+
+      <PlagiarismCard
+        variant="feature"
+        report={latestReport}
+        onOpenReport={onOpenPlagiarismChecker}
+      />
 
       {papers.length === 0 ? (
         <div className="empty-state">

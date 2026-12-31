@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Download,
@@ -7,52 +7,10 @@ import {
   ShieldAlert,
   ShieldCheck,
   ShieldQuestion,
+  Trash2,
 } from 'lucide-react';
 import { downloadTextFile, formatRelativeDate } from '../utils/formatters.js';
-
-function formatReportAsMarkdown(report) {
-  const lines = [
-    `# Plagiarism & Originality Report`,
-    '',
-    `- **Document:** ${report.paperTitle}`,
-    `- **Originality Score:** ${report.originalityScore}%`,
-    `- **Similarity Score:** ${report.similarityScore}%`,
-    `- **Risk Level:** ${report.riskLevel.toUpperCase()}`,
-    `- **Words Checked:** ${report.checkedWordCount}`,
-    `- **N-gram Size:** ${report.ngramSize}`,
-    `- **Sources Compared:** ${report.comparedSourceCount}`,
-    '',
-    `> ${report.summary}`,
-    '',
-  ];
-
-  if (report.matches?.length > 0) {
-    lines.push('## Matched Sources', '');
-    for (const match of report.matches) {
-      lines.push(
-        `### ${match.sourceTitle} (${match.similarityPercent}% · ${match.sourceType})`
-      );
-      lines.push(`- Jaccard: ${match.jaccardPercent}% | Cosine: ${match.cosinePercent}% | Overlap: ${match.overlapCount} n-grams`);
-      if (match.matchedPhrases?.length > 0) {
-        lines.push(`- Flagged phrases:`);
-        for (const p of match.matchedPhrases) {
-          lines.push(`  - "${p.phrase}" (${p.sectionHeading})`);
-        }
-      }
-      lines.push('');
-    }
-  }
-
-  if (report.sectionBreakdown?.length > 0) {
-    lines.push('## Section Breakdown', '');
-    for (const sec of report.sectionBreakdown) {
-      lines.push(`- **${sec.heading}:** ${sec.originalityScore}% original / ${sec.similarityScore}% similar (${sec.wordCount} words)`);
-    }
-    lines.push('');
-  }
-
-  return lines.join('\n');
-}
+import { formatReportAsMarkdown } from '../utils/plagiarismFormatters.js';
 
 function RiskIcon({ riskLevel }) {
   if (riskLevel === 'high') return <ShieldAlert size={15} />;
@@ -68,12 +26,17 @@ export function PlagiarismPanel({
   onCheckPaper,
   onCheckText,
   onSelectHistoryReport,
+  onDeleteReport,
 }) {
   const [mode, setMode] = useState(paper?.id ? 'paper' : 'text');
   const [customTitle, setCustomTitle] = useState('');
   const [customText, setCustomText] = useState('');
   const [compareText, setCompareText] = useState('');
   const [ngramSize, setNgramSize] = useState(5);
+
+  useEffect(() => {
+    setMode(paper?.id ? 'paper' : 'text');
+  }, [paper?.id]);
 
   const canScanPaper = Boolean(
     paper?.id && ((paper.abstract || '').trim() || (paper.sections || []).some((s) => (s.content || '').trim()))
@@ -395,13 +358,20 @@ export function PlagiarismPanel({
           <div className="plagiarism-subhead">Recent Scans ({reportsHistory.length})</div>
           <div className="history-list">
             {reportsHistory.map((item) => (
-              <button
+              <div
                 key={item.id}
-                type="button"
+                role="button"
+                tabIndex={0}
                 className={`history-item ${report?.id === item.id ? 'active' : ''}`}
                 onClick={() => onSelectHistoryReport(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectHistoryReport(item);
+                  }
+                }}
               >
-                <div style={{ minWidth: 0 }}>
+                <div style={{ minWidth: 0, flex: 1 }}>
                   <div
                     style={{
                       fontWeight: 600,
@@ -417,10 +387,26 @@ export function PlagiarismPanel({
                     {item.sourceType} · {item.checkedWordCount} w · {formatRelativeDate(item.createdAt)}
                   </div>
                 </div>
-                <span className={`risk-badge risk-${item.riskLevel}`}>
-                  {item.originalityScore}% orig
-                </span>
-              </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                  <span className={`risk-badge risk-${item.riskLevel}`}>
+                    {item.originalityScore}% orig
+                  </span>
+                  {onDeleteReport && (
+                    <button
+                      type="button"
+                      className="btn-danger-ghost btn-icon"
+                      title="Delete scan report"
+                      aria-label={`Delete report for ${item.paperTitle}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onDeleteReport(item.id);
+                      }}
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  )}
+                </div>
+              </div>
             ))}
           </div>
         </div>

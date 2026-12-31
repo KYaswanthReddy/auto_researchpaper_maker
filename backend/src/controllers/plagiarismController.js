@@ -1,5 +1,6 @@
 import { HttpError } from '../middleware/errorHandler.js';
 import { analyzePlagiarism } from '../services/plagiarismService.js';
+import { buildPlagiarismReportArtifact } from '../services/plagiarismExport.js';
 
 export function createPlagiarismController(dataStore) {
   return {
@@ -78,6 +79,27 @@ export function createPlagiarismController(dataStore) {
           return next(new HttpError(404, 'Plagiarism report not found.'));
         }
         res.json({ deleted: true, id: req.params.id });
+      } catch (err) {
+        next(err);
+      }
+    },
+
+    async exportReport(req, res, next) {
+      try {
+        const report = await dataStore.getPlagiarismReportById(req.params.id);
+        if (!report) {
+          return next(new HttpError(404, 'Plagiarism report not found.'));
+        }
+        const format = String(req.query.format || 'markdown');
+        const artifact = buildPlagiarismReportArtifact(report, format);
+
+        if (req.query.download === 'true') {
+          res.setHeader('Content-Type', artifact.mimeType);
+          res.setHeader('Content-Disposition', `attachment; filename="${artifact.filename}"`);
+          return res.send(artifact.content);
+        }
+
+        res.json(artifact);
       } catch (err) {
         next(err);
       }

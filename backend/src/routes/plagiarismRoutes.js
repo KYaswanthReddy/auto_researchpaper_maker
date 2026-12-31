@@ -9,6 +9,7 @@ export function createPlagiarismRouter(dataStore) {
   router.post('/check', validatePlagiarismInput, controller.check);
   router.get('/reports', controller.listReports);
   router.get('/reports/:id', controller.getReportById);
+  router.get('/reports/:id/export', controller.exportReport);
   router.delete('/reports/:id', controller.deleteReport);
 
   return router;

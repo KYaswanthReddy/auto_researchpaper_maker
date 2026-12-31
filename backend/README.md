@@ -21,6 +21,8 @@ Express REST API powering ScholarForge. Uses `@scholarforge/database` for Mongoo
 | `POST` | `/api/plagiarism/check` | Analyze a saved paper (`paperId`) or raw text (`text`, optional `compareText`, `ngramSize`) |
 | `GET` | `/api/plagiarism/reports` | List persisted plagiarism reports (supports `?paperId=` and `?limit=`) |
 | `GET` | `/api/plagiarism/reports/:id` | Fetch a single saved plagiarism report |
+| `GET` | `/api/plagiarism/reports/:id/export?format=markdown\|json` | Export a saved plagiarism report (`&download=true` streams attachment) |
+| `DELETE` | `/api/plagiarism/reports/:id` | Delete a saved plagiarism report |
 
 ## Scripts
 

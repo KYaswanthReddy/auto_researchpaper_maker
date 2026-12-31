@@ -82,4 +82,20 @@ export const api = {
   exportPaper(paperId, format = 'markdown') {
     return request(`/api/papers/${paperId}/export?format=${encodeURIComponent(format)}`);
   },
+  checkPlagiarism(payload) {
+    return request('/api/plagiarism/check', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+  listPlagiarismReports(params = {}) {
+    const query = new URLSearchParams();
+    if (params.paperId) query.set('paperId', params.paperId);
+    if (params.limit) query.set('limit', String(params.limit));
+    const qs = query.toString();
+    return request(`/api/plagiarism/reports${qs ? `?${qs}` : ''}`);
+  },
+  getPlagiarismReport(id) {
+    return request(`/api/plagiarism/reports/${id}`);
+  },
 };

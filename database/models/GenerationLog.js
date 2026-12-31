@@ -15,7 +15,7 @@ const generationLogSchema = new mongoose.Schema(
     },
     action: {
       type: String,
-      enum: ['generate-paper', 'regenerate-section', 'suggest-references', 'export'],
+      enum: ['generate-paper', 'regenerate-section', 'suggest-references', 'export', 'plagiarism-check'],
       required: true,
     },
     target: {

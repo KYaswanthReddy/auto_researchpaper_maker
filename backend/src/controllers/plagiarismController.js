@@ -70,5 +70,17 @@ export function createPlagiarismController(dataStore) {
         next(err);
       }
     },
+
+    async deleteReport(req, res, next) {
+      try {
+        const deleted = await dataStore.deletePlagiarismReport(req.params.id);
+        if (!deleted) {
+          return next(new HttpError(404, 'Plagiarism report not found.'));
+        }
+        res.json({ deleted: true, id: req.params.id });
+      } catch (err) {
+        next(err);
+      }
+    },
   };
 }

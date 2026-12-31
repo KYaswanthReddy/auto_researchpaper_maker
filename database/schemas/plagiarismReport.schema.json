@@ -1,0 +1,48 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["paperTitle", "sourceType", "similarityScore", "originalityScore", "riskLevel"],
+    "properties": {
+      "paperTitle": {
+        "bsonType": "string",
+        "minLength": 1,
+        "maxLength": 260,
+        "description": "Title or label of checked manuscript or snippet"
+      },
+      "sourceType": {
+        "enum": ["paper", "text"],
+        "description": "Whether the check scanned a saved paper or raw text"
+      },
+      "checkedWordCount": {
+        "bsonType": "int",
+        "minimum": 0
+      },
+      "similarityScore": {
+        "bsonType": ["double", "int"],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "originalityScore": {
+        "bsonType": ["double", "int"],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "riskLevel": {
+        "enum": ["low", "moderate", "high"]
+      },
+      "ngramSize": {
+        "bsonType": "int",
+        "minimum": 3,
+        "maximum": 8
+      },
+      "comparedSourceCount": {
+        "bsonType": "int",
+        "minimum": 0
+      },
+      "summary": {
+        "bsonType": "string",
+        "maxLength": 600
+      }
+    }
+  }
+}

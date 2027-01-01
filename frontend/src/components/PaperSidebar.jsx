@@ -57,7 +57,19 @@ export function PaperSidebar({
       <div className="paper-list">
         {papers.length === 0 ? (
           <div style={{ padding: '20px 8px', textAlign: 'center', color: 'var(--ink-muted)', fontSize: 12.5 }}>
-            No papers match your filter.
+            <p style={{ margin: '0 0 8px' }}>No papers match your filter.</p>
+            {(searchQuery || statusFilter !== 'all') && (
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => {
+                  onSearchChange('');
+                  onStatusFilterChange('all');
+                }}
+              >
+                Clear filters
+              </button>
+            )}
           </div>
         ) : (
           papers.map((paper) => (

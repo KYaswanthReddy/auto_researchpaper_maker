@@ -150,4 +150,36 @@ describe('Plagiarism Checker API', () => {
     const missingRes = await fetch(`${baseUrl}/api/plagiarism/reports/nonexistent-id`);
     assert.equal(missingRes.status, 404);
   });
+
+  test('GET /api/plagiarism/reports/:id/export returns markdown and json artifacts', async () => {
+    const mdRes = await fetch(`${baseUrl}/api/plagiarism/reports/${createdReportId}/export?format=markdown`);
+    assert.equal(mdRes.status, 200);
+    const mdArtifact = await mdRes.json();
+    assert.ok(mdArtifact.filename.endsWith('.md'));
+    assert.ok(mdArtifact.content.includes('# Plagiarism & Originality Report'));
+
+    const jsonRes = await fetch(`${baseUrl}/api/plagiarism/reports/${createdReportId}/export?format=json`);
+    assert.equal(jsonRes.status, 200);
+    const jsonArtifact = await jsonRes.json();
+    assert.ok(jsonArtifact.filename.endsWith('.json'));
+    const parsed = JSON.parse(jsonArtifact.content);
+    assert.equal(parsed.id, createdReportId);
+  });
+
+  test('DELETE /api/plagiarism/reports/:id deletes a report and returns 404 afterward', async () => {
+    const delRes = await fetch(`${baseUrl}/api/plagiarism/reports/${createdReportId}`, {
+      method: 'DELETE',
+    });
+    assert.equal(delRes.status, 200);
+    const body = await delRes.json();
+    assert.equal(body.deleted, true);
+
+    const missingRes = await fetch(`${baseUrl}/api/plagiarism/reports/${createdReportId}`);
+    assert.equal(missingRes.status, 404);
+
+    const delAgainRes = await fetch(`${baseUrl}/api/plagiarism/reports/${createdReportId}`, {
+      method: 'DELETE',
+    });
+    assert.equal(delAgainRes.status, 404);
+  });
 });

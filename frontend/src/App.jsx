@@ -317,6 +317,19 @@ export default function App() {
     }
   };
 
+  const handleDeletePlagiarismReport = async (reportId) => {
+    try {
+      await api.deletePlagiarismReport(reportId);
+      const next = await loadPlagiarismReports();
+      if (activeReport?.id === reportId) {
+        setActiveReport(next[0] || null);
+      }
+      notify('Plagiarism report deleted', 'success');
+    } catch (err) {
+      notify(err.message, 'error');
+    }
+  };
+
   const activePaperReport =
     plagiarismReports.find((r) => activePaper.id && r.paperId === activePaper.id) || null;
 
@@ -499,6 +512,7 @@ export default function App() {
                         onCheckPaper={handleRunPlagiarismCheck}
                         onCheckText={handleRunPlagiarismCheck}
                         onSelectHistoryReport={setActiveReport}
+                        onDeleteReport={handleDeletePlagiarismReport}
                       />
                     )}
                   </div>

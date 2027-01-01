@@ -77,5 +77,9 @@ const templateSchema = new mongoose.Schema(
 
 templateSchema.index({ format: 1, category: 1 });
 
+templateSchema.statics.findByFormat = function findByFormat(format) {
+  return this.find({ format }).sort({ name: 1 });
+};
+
 export const Template = mongoose.models.Template || mongoose.model('Template', templateSchema);
 export default Template;

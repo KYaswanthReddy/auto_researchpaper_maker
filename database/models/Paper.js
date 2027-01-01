@@ -262,5 +262,10 @@ paperSchema.index({ title: 'text', abstract: 'text', keywords: 'text', domain: '
 paperSchema.index({ status: 1, updatedAt: -1 });
 paperSchema.index({ format: 1, createdAt: -1 });
 
+paperSchema.statics.countByStatus = async function countByStatus() {
+  const rows = await this.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]);
+  return rows.reduce((acc, row) => ({ ...acc, [row._id]: row.count }), {});
+};
+
 export const Paper = mongoose.models.Paper || mongoose.model('Paper', paperSchema);
 export default Paper;

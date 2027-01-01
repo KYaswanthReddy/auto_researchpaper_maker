@@ -98,4 +98,12 @@ export const api = {
   getPlagiarismReport(id) {
     return request(`/api/plagiarism/reports/${id}`);
   },
+  deletePlagiarismReport(id) {
+    return request(`/api/plagiarism/reports/${id}`, {
+      method: 'DELETE',
+    });
+  },
+  exportPlagiarismReport(id, format = 'markdown') {
+    return request(`/api/plagiarism/reports/${id}/export?format=${encodeURIComponent(format)}`);
+  },
 };

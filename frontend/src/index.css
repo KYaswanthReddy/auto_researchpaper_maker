@@ -1599,6 +1599,15 @@ button {
   border-color: #c5d4e6;
 }
 
+.history-item:focus-visible,
+.paper-item:focus-visible,
+.btn:focus-visible,
+.tab-btn:focus-visible,
+.nav-pill:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
 @media (max-width: 560px) {
   .plagiarism-score-banner {
     grid-template-columns: 1fr;

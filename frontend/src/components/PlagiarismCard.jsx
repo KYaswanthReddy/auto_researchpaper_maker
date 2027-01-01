@@ -1,16 +1,11 @@
 import { ArrowRight, RefreshCw, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
 import { formatRelativeDate } from '../utils/formatters.js';
+import { getRiskLabel } from '../utils/plagiarismFormatters.js';
 
 function getRiskIcon(riskLevel) {
   if (riskLevel === 'high') return ShieldAlert;
   if (riskLevel === 'moderate') return ShieldQuestion;
   return ShieldCheck;
-}
-
-function getRiskLabel(riskLevel) {
-  if (riskLevel === 'high') return 'High Overlap';
-  if (riskLevel === 'moderate') return 'Moderate Overlap';
-  return 'Low Risk';
 }
 
 export function PlagiarismCard({

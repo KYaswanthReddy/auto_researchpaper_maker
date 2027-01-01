@@ -381,4 +381,16 @@ export class DataStore {
     const found = this.memoryPlagiarismReports.find((r) => r.id === id);
     return found ? clone(found) : null;
   }
+
+  async deletePlagiarismReport(id) {
+    if (this.mode === 'mongodb') {
+      if (!mongoose.Types.ObjectId.isValid(id)) return false;
+      const deleted = await PlagiarismReport.findByIdAndDelete(id);
+      return Boolean(deleted);
+    }
+    const idx = this.memoryPlagiarismReports.findIndex((r) => r.id === id);
+    if (idx === -1) return false;
+    this.memoryPlagiarismReports.splice(idx, 1);
+    return true;
+  }
 }

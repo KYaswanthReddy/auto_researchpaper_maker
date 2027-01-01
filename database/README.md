@@ -24,3 +24,10 @@ npm run seed --workspace=database
 ```
 
 Both scripts read `MONGODB_URI` from environment (defaults to `mongodb://127.0.0.1:27017/auto_researchpaper_maker`).
+
+## Model Static Helpers
+
+- `Paper.countByStatus()` — Aggregates manuscript counts grouped by lifecycle status.
+- `Template.findByFormat(format)` — Lists templates sorted alphabetically for a given venue format.
+- `GenerationLog.findRecent(limit)` — Fetches latest generation/export/check activity logs (capped at 100).
+- `PlagiarismReport.findByRisk(riskLevel, limit)` — Queries saved plagiarism reports by `'low'`, `'moderate'`, or `'high'` risk.

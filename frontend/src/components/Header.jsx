@@ -42,13 +42,14 @@ export function Header({ activeView, onChangeView, dbStatus, saveState }) {
         </button>
       </nav>
 
-      <div className="topbar-meta">
+      <div className="topbar-meta" aria-live="polite">
         {saveState === 'saving' && <span className="badge badge-neutral">Saving...</span>}
         {saveState === 'saved' && <span className="badge badge-neutral">Saved</span>}
         {saveState === 'unsaved' && <span className="badge badge-db-memory">Unsaved edits</span>}
         <span
           className={`badge ${isMongo ? 'badge-db-mongo' : 'badge-db-memory'}`}
           title={dbStatus?.note || (isMongo ? 'Connected to MongoDB' : 'Running on seeded in-memory store')}
+          aria-label={isMongo ? 'Storage mode: MongoDB Live' : 'Storage mode: Preview Store'}
         >
           <span className="dot" />
           {isMongo ? 'MongoDB Live' : 'Preview Store'}

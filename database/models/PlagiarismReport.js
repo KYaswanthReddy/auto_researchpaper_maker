@@ -142,6 +142,11 @@ plagiarismReportSchema.index({ createdAt: -1 });
 plagiarismReportSchema.index({ paperId: 1, createdAt: -1 });
 plagiarismReportSchema.index({ riskLevel: 1, createdAt: -1 });
 
+plagiarismReportSchema.statics.findByRisk = function findByRisk(riskLevel, limit = 20) {
+  const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+  return this.find({ riskLevel }).sort({ createdAt: -1 }).limit(safeLimit);
+};
+
 export const PlagiarismReport =
   mongoose.models.PlagiarismReport || mongoose.model('PlagiarismReport', plagiarismReportSchema);
 export default PlagiarismReport;

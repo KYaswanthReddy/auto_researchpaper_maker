@@ -223,5 +223,14 @@ export function createPaperController(dataStore) {
         next(err);
       }
     },
+
+    async getStats(_req, res, next) {
+      try {
+        const stats = await dataStore.getPaperStats();
+        res.json({ stats });
+      } catch (err) {
+        next(err);
+      }
+    },
   };
 }

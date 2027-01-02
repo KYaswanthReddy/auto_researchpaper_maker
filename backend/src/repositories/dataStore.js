@@ -334,6 +334,29 @@ export class DataStore {
     return clone(this.memoryLogs.slice(0, limit));
   }
 
+  async getPaperStats() {
+    const papers = await this.listPapers();
+    const byStatus = { draft: 0, generated: 0, 'in-review': 0, ready: 0 };
+    const byFormat = { IEEE: 0, APA: 0, ACM: 0, Springer: 0 };
+    let totalWords = 0;
+    let totalReferences = 0;
+
+    for (const paper of papers) {
+      if (byStatus[paper.status] !== undefined) byStatus[paper.status] += 1;
+      if (byFormat[paper.format] !== undefined) byFormat[paper.format] += 1;
+      totalWords += Number(paper.totalWordCount || 0);
+      totalReferences += Array.isArray(paper.references) ? paper.references.length : 0;
+    }
+
+    return {
+      totalPapers: papers.length,
+      totalWords,
+      totalReferences,
+      byStatus,
+      byFormat,
+    };
+  }
+
   async savePlagiarismReport(entry) {
     if (this.mode === 'mongodb') {
       const doc = await PlagiarismReport.create(entry);

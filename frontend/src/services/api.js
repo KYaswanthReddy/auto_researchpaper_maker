@@ -41,6 +41,9 @@ export const api = {
     const qs = query.toString();
     return request(`/api/papers${qs ? `?${qs}` : ''}`);
   },
+  getPaperStats() {
+    return request('/api/papers/stats');
+  },
   getPaper(id) {
     return request(`/api/papers/${id}`);
   },

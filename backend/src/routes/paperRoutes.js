@@ -7,6 +7,7 @@ export function createPaperRouter(dataStore) {
   const controller = createPaperController(dataStore);
 
   router.get('/', controller.list);
+  router.get('/stats', controller.getStats);
   router.get('/logs', controller.listLogs);
   router.post('/generate', validateGenerateInput, controller.generate);
   router.post('/', validatePaperPayload, controller.create);

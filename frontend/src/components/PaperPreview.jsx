@@ -21,6 +21,8 @@ export function PaperPreview({
           <button
             type="button"
             className={`btn btn-sm ${layout === 'single-column' ? 'btn-primary' : ''}`}
+            aria-pressed={layout === 'single-column'}
+            aria-label="Single column layout"
             onClick={() => onToggleLayout('single-column')}
           >
             <Square size={12} />
@@ -29,12 +31,14 @@ export function PaperPreview({
           <button
             type="button"
             className={`btn btn-sm ${layout === 'two-column' ? 'btn-primary' : ''}`}
+            aria-pressed={layout === 'two-column'}
+            aria-label="Two column layout"
             onClick={() => onToggleLayout('two-column')}
           >
             <Columns size={12} />
             2-Col
           </button>
-          <span className="badge badge-neutral">
+          <span className="badge badge-neutral" aria-live="polite">
             {paper.totalWordCount || 0} words · {estimateReadingMinutes(paper.totalWordCount)} min read
           </span>
         </div>

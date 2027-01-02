@@ -1,6 +1,16 @@
+import { useState } from 'react';
 import { ArrowRight, LayoutTemplate } from 'lucide-react';
 
+const FORMAT_FILTERS = ['All', 'IEEE', 'APA', 'ACM', 'Springer'];
+
 export function TemplatesView({ templates, onUseTemplate }) {
+  const [formatFilter, setFormatFilter] = useState('All');
+
+  const visibleTemplates =
+    formatFilter === 'All'
+      ? templates
+      : templates.filter((tpl) => tpl.format === formatFilter);
+
   return (
     <main className="page-container">
       <div className="page-hero">
@@ -11,17 +21,34 @@ export function TemplatesView({ templates, onUseTemplate }) {
             section structure, column layout, tone, and citation formatting.
           </p>
         </div>
+        <div className="filter-row" role="group" aria-label="Filter templates by format">
+          {FORMAT_FILTERS.map((fmt) => (
+            <button
+              key={fmt}
+              type="button"
+              className={`chip-filter ${formatFilter === fmt ? 'active' : ''}`}
+              onClick={() => setFormatFilter(fmt)}
+            >
+              {fmt}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {templates.length === 0 ? (
+      {visibleTemplates.length === 0 ? (
         <div className="empty-state">
           <LayoutTemplate size={32} />
-          <h3>No templates loaded</h3>
-          <p>Seed the database or verify the backend API connection.</p>
+          <h3>No templates match {formatFilter}</h3>
+          <p>Select another publication format or seed the database.</p>
+          {formatFilter !== 'All' && (
+            <button type="button" className="btn btn-sm" onClick={() => setFormatFilter('All')}>
+              Show All Templates
+            </button>
+          )}
         </div>
       ) : (
         <div className="cards-grid">
-          {templates.map((tpl) => (
+          {visibleTemplates.map((tpl) => (
             <article key={tpl.key} className="card-tile">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <span className="badge badge-navy">{tpl.format}</span>

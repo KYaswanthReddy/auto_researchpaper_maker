@@ -149,4 +149,14 @@ describe('ScholarForge API', () => {
     const checkRes = await fetch(`${baseUrl}/api/papers/${createdPaperId}`);
     assert.equal(checkRes.status, 404);
   });
+
+  test('GET /api/papers/stats returns aggregated library metrics', async () => {
+    const res = await fetch(`${baseUrl}/api/papers/stats`);
+    assert.equal(res.status, 200);
+    const { stats } = await res.json();
+    assert.ok(stats.totalPapers >= 3);
+    assert.ok(stats.totalWords > 0);
+    assert.equal(typeof stats.byStatus.draft, 'number');
+    assert.equal(typeof stats.byFormat.IEEE, 'number');
+  });
 });

@@ -9,6 +9,7 @@ Express REST API powering ScholarForge. Uses `@scholarforge/database` for Mongoo
 | `GET` | `/api/health` | Service health & database storage mode (`mongodb` or `memory`) |
 | `GET` | `/api/templates` | List seeded academic templates |
 | `GET` | `/api/papers` | List papers (supports `?search=`, `?status=`, `?format=`) |
+| `GET` | `/api/papers/stats` | Aggregated counts by status, format, total words, and references |
 | `GET` | `/api/papers/logs` | Recent generation and export activity logs |
 | `POST` | `/api/papers` | Create a blank or custom paper |
 | `POST` | `/api/papers/generate` | Synthesize a full structured research paper draft |

@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { ArrowRight, FileText, Plus, Trash2 } from 'lucide-react';
 import { estimateReadingMinutes, formatRelativeDate } from '../utils/formatters.js';
 import { PlagiarismCard } from './PlagiarismCard.jsx';
+
+const FORMAT_OPTIONS = ['All', 'IEEE', 'APA', 'ACM', 'Springer'];
 
 export function LibraryView({
   papers,
@@ -10,6 +13,10 @@ export function LibraryView({
   onDeletePaper,
   onOpenPlagiarismChecker,
 }) {
+  const [formatFilter, setFormatFilter] = useState('All');
+
+  const visiblePapers =
+    formatFilter === 'All' ? papers : papers.filter((p) => p.format === formatFilter);
   const totalWords = papers.reduce((sum, p) => sum + (p.totalWordCount || 0), 0);
   const readyCount = papers.filter((p) => p.status === 'ready').length;
   const refCount = papers.reduce((sum, p) => sum + (p.references?.length || 0), 0);
@@ -24,10 +31,24 @@ export function LibraryView({
             stored in your backend workspace.
           </p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={onNewPaper}>
-          <Plus size={15} />
-          New Research Paper
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <select
+            className="status-select"
+            value={formatFilter}
+            onChange={(e) => setFormatFilter(e.target.value)}
+            aria-label="Filter manuscripts by format"
+          >
+            {FORMAT_OPTIONS.map((fmt) => (
+              <option key={fmt} value={fmt}>
+                {fmt === 'All' ? 'All Formats' : fmt}
+              </option>
+            ))}
+          </select>
+          <button type="button" className="btn btn-primary" onClick={onNewPaper}>
+            <Plus size={15} />
+            New Research Paper
+          </button>
+        </div>
       </div>
 
       <section className="stats-strip" aria-label="Library metrics">
@@ -55,18 +76,28 @@ export function LibraryView({
         onOpenReport={onOpenPlagiarismChecker}
       />
 
-      {papers.length === 0 ? (
+      {visiblePapers.length === 0 ? (
         <div className="empty-state">
           <FileText size={32} />
-          <h3>No manuscripts yet</h3>
-          <p>Start by drafting a paper from scratch or picking an academic template.</p>
-          <button type="button" className="btn btn-primary" onClick={onNewPaper}>
-            Create First Paper
-          </button>
+          <h3>{formatFilter === 'All' ? 'No manuscripts yet' : `No ${formatFilter} manuscripts`}</h3>
+          <p>
+            {formatFilter === 'All'
+              ? 'Start by drafting a paper from scratch or picking an academic template.'
+              : 'Try switching back to All Formats or create a new paper.'}
+          </p>
+          {formatFilter !== 'All' ? (
+            <button type="button" className="btn btn-sm" onClick={() => setFormatFilter('All')}>
+              Show All Formats
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={onNewPaper}>
+              Create First Paper
+            </button>
+          )}
         </div>
       ) : (
         <div className="cards-grid">
-          {papers.map((paper) => (
+          {visiblePapers.map((paper) => (
             <article key={paper.id} className="card-tile">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <span className="badge badge-navy">{paper.format}</span>
